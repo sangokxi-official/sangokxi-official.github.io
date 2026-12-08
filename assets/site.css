@@ -459,9 +459,15 @@ h2{font-size:clamp(24px,4.6vw,42px);line-height:1.24;font-weight:800;letter-spac
 .lb__cap{margin-top:10px;text-align:center;font-size:13px;color:#c8d3dc}
 
 /* ---------------- 모션 ---------------- */
+/* 안전 원칙: .rv 는 CSS에서 절대 투명하게 숨기지 않는다.
+   site.js 가 늦게 오거나 실패해도 본문(특히 .sec--ol 구간)이 그대로 보이도록,
+   화면 밖 항목에만 JS가 .rv--wait 를 붙여 잠시 감췄다가 스크롤에 맞춰 보여 준다.
+   JS가 아예 실행되지 않으면 .rv--wait 가 붙지 않으므로 처음부터 100% 보인다. */
+.rv{opacity:1}
 @media (prefers-reduced-motion:no-preference){
-  .rv{opacity:0;transform:translateY(18px);transition:opacity .7s var(--ease),transform .7s var(--ease)}
+  .rv{transition:opacity .7s var(--ease),transform .7s var(--ease)}
   .rv.in{opacity:1;transform:none}
+  .rv--wait{opacity:0;transform:translateY(18px)}
   .fx .hero__door--l{animation:doorL 1.15s .45s var(--ease) both}
   .fx .hero__door--r{animation:doorR 1.15s .45s var(--ease) both}
   .fx .hero__img img{animation:zoomIn 9s 1s var(--ease) both}

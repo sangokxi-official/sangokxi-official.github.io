@@ -95,15 +95,32 @@
   /* ── 3. 스크롤 등장 · 메뉴 현재 위치 ──────────────────────────────── */
   (function () {
     var rv = $$(".rv");
-    if ("IntersectionObserver" in window && rv.length) {
-      var io = new IntersectionObserver(function (es) {
-        es.forEach(function (e) {
-          if (e.isIntersecting) { e.target.classList.add("in"); io.unobserve(e.target); }
+    /* 안전 원칙: 본문을 숨기는 일은 이 스크립트가 살아 있을 때만 일어난다.
+       CSS에는 .rv 를 숨기는 규칙이 없으므로 site.js 가 늦게/아예 로드되지 않아도
+       모든 섹션이 처음부터 그대로 보인다. 여기서는 화면 아래(아직 안 보이는) 항목에만
+       .rv--wait 를 붙여 스크롤 시 부드럽게 나타나게 하고, 4초 뒤에는 무조건 전부 표시한다. */
+    var wait = [];
+    if (rv.length) {
+      if ("IntersectionObserver" in window) {
+        var vh = window.innerHeight || document.documentElement.clientHeight || 700;
+        wait = rv.filter(function (el) {
+          /* 화면에 1px도 걸치지 않은 항목만 감춘다(스크롤 중 로드돼도 깜박임 없게) */
+          return el.getBoundingClientRect().top >= vh;
         });
-      }, { rootMargin: "0px 0px -12% 0px", threshold: 0.06 });
-      rv.forEach(function (el) { io.observe(el); });
-    } else {
-      rv.forEach(function (el) { el.classList.add("in"); });
+        wait.forEach(function (el) { el.classList.add("rv--wait"); });
+        var io = new IntersectionObserver(function (es) {
+          es.forEach(function (e) {
+            if (e.isIntersecting) { e.target.classList.remove("rv--wait"); e.target.classList.add("in"); io.unobserve(e.target); }
+          });
+        }, { rootMargin: "0px 0px -12% 0px", threshold: 0.06 });
+        wait.forEach(function (el) { io.observe(el); });
+        /* 이중 안전장치: 관찰이 어떤 이유로든 동작하지 않아도 본문이 숨은 채 남지 않게 */
+        setTimeout(function () {
+          wait.forEach(function (el) { el.classList.remove("rv--wait"); el.classList.add("in"); });
+        }, 4000);
+      } else {
+        rv.forEach(function (el) { el.classList.add("in"); });
+      }
     }
 
     var links = $$(".hd__nav a, .mnav__list a");
