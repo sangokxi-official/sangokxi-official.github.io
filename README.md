@@ -28,7 +28,7 @@ robots.txt, sitemap.xml    새 주소 기준
 | 유입경로 추적 | `utm_*` 우선, `c` 파라미터 저장, 없으면 `document.referrer` 추정, 30일 localStorage 보관 |
 | 폼 방어 | 허니팟 · 40초 쿨다운 · 같은 번호 10분 중복 · 기기당 하루 5회 · tel 연타 방지 |
 | 스마트로그 | `hpt_info{_account:'UHPT-301854', _server:'a300'}` + `//cdn.smlog.co.kr/core/smart_renew.js` |
-| 전화 | 전 링크 `tel:1800-8919` (30곳) |
+| 전화 | 전화 링크 17곳 모두 `tel:1800-8919` (본문·푸터·하단바·상담패널) |
 | SEO | `index, follow` · canonical·OG·Twitter·JSON-LD 모두 새 주소 기준 · robots/sitemap 새 주소 |
 
 ## 배포 절차
