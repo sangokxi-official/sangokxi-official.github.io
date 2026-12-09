@@ -13,7 +13,6 @@
       phone: "entry.1738718895",
       when: "entry.1263458129",
       agree: "entry.78958199",
-      marketing: "entry.541821447",
       slot: "entry.555855829",
       utm: "entry.116777553"
     }
@@ -275,22 +274,21 @@
     var done = $("#aDone");
     var btn = $("#aSubmit");
     var fName = $("#aName"), fPhone = $("#aPhone"), fDate = $("#aDate"),
-        fSlot = $("#aSlot"), fAgree = $("#aAgree"), fMkt = $("#aMarketing");
+        fSlot = $("#aSlot"), fAgree = $("#aAgree");
     var sending = false;
 
-    /* 오늘부터 30일 */
+    /* 오늘부터 14일 */
     (function () {
       var DAY = ["일", "월", "화", "수", "목", "금", "토"];
       var now = new Date();
-      for (var i = 0; i < 30; i++) {
+      for (var i = 0; i < 14; i++) {
         var d = new Date(now.getFullYear(), now.getMonth(), now.getDate() + i);
         var y = d.getFullYear();
         var m = String(d.getMonth() + 1).padStart(2, "0");
         var dd = String(d.getDate()).padStart(2, "0");
         var opt = document.createElement("option");
         opt.value = y + "-" + m + "-" + dd;
-        opt.textContent = (i === 0 ? "오늘 " : i === 1 ? "내일 " : "") +
-          (d.getMonth() + 1) + "월 " + d.getDate() + "일 (" + DAY[d.getDay()] + ")";
+        opt.textContent = y + "-" + m + "-" + dd + " (" + DAY[d.getDay()] + ")";
         fDate.appendChild(opt);
       }
     })();
@@ -352,7 +350,6 @@
       add(GF.entry.agree, "동의합니다");
       add(GF.entry.slot, fSlot.value);
       if (GF.entry.utm && SRC.value) add(GF.entry.utm, SRC.value);
-      if (fMkt.checked) add(GF.entry.marketing, "동의합니다");
       add("fvv", "1");
       add("pageHistory", "0");
       return parts.join("&");
